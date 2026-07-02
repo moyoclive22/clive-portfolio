@@ -1,0 +1,1 @@
+function nhsTog(b){var p=b.nextElementSibling;var o=p.style.display==="block";p.style.display=o?"none":"block";var s=b.querySelector("svg");s.style.transform=o?"rotate(0deg)":"rotate(180deg)";}

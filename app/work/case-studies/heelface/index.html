@@ -1,0 +1,354 @@
+<html lang="en" class="js"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeelFace — UX/UI Case Study</title>
+  <meta name="description" content="A wrestler-first concept for following pro wrestling across promotions — and a case study in making design decisions under evidence.">
+  <!--
+    Assets referenced (keep alongside this file, or update paths):
+      events_card_lens_fix_after.png, seen_earlier_recall_after.png,
+      routeB_mobile_bottomnav.png, routeB_loading_state.png, routeB_error_state.png,
+      HeelFace_standalone.html (embedded prototype)
+    Diagrams (IA / journey) are Mermaid source — export to PNG and drop into the marked figure.
+    TODO before publishing: replace clive@example.com with your real contact; confirm timeframe; add your name in footer if different.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&amp;family=Saira:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&amp;display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+  
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<!-- ============================== HERO ============================== -->
+<header id="hero" class="hero">
+  <div class="hero-wrap">
+    <p class="hero-kicker">Self-directed concept · UX / UI Case Study</p>
+    <h1>Designing for the fan who follows wrestlers, not promotions</h1>
+
+    <div class="hero-summary">
+      <p><strong>The problem.</strong> Dedicated wrestling fans follow specific wrestlers across many promotions — but every product organises information by promotion and event, so keeping up means stitching together scattered, often-contradictory sources.</p>
+      <p><strong>The insight.</strong> The real problem isn't that information is scattered. It's that the data is organised on the wrong axis — by promotion, when fans think by wrestler — and that the changes to it aren't trusted.</p>
+      <p><strong>The turn.</strong> Usability testing <em>refuted my core navigation hypothesis</em> — and I caught and corrected it before committing to high-fidelity design.</p>
+    </div>
+
+    <dl class="hero-meta">
+      <dt>My role</dt><dd>End-to-end UX/UI — framing, strategy, IA, prototyping, test design, running the sessions, synthesis, and iteration.</dd>
+      <dt>Project type</dt><dd>Self-directed concept project. No shipped product; mock data; five usability participants across two rounds.</dd>
+      <dt>Tools</dt><dd>Research &amp; strategy, Mermaid (diagrams), React (interactive prototype), moderated usability testing.</dd>
+      <dt>Scope</dt><dd>Multi-stage process: reframe → strategy → IA → prototype → two test rounds → handoff. <!-- add a duration here if you wish --></dd>
+    </dl>
+
+    <p class="hero-cta"><a href="#prototype">Try the prototype ↓</a> &nbsp; <a href="#testing">Jump to the testing story ↓</a></p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- ============================== TABLE OF CONTENTS ============================== -->
+  <nav id="toc" class="toc" aria-label="Case study contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#overview" class="active">At a glance</a></li>
+      <li><a href="#reframe" class="">1 · The reframe</a></li>
+      <li><a href="#persona" class="">2 · Who it's for</a></li>
+      <li><a href="#strategy" class="">3 · Wrestler-first strategy</a></li>
+      <li><a href="#ia" class="">4 · Information architecture</a></li>
+      <li><a href="#dynamic-ui" class="">5 · Dynamic behaviour</a></li>
+      <li><a href="#prototype">6 · The prototype</a></li>
+      <li><a href="#testing">7 · Where I was wrong</a></li>
+      <li><a href="#iteration">8 · Iteration</a></li>
+      <li><a href="#revalidation">9 · Re-validation</a></li>
+      <li><a href="#hifi-handoff">10 · Hi-fi &amp; handoff</a></li>
+      <li><a href="#limitations">11 · What I didn't prove</a></li>
+      <li><a href="#reflection">12 · Reflection</a></li>
+      <li><a href="#artifacts">Artifacts</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+
+    <!-- ============================== AT A GLANCE ============================== -->
+    <section id="overview" class="reveal in">
+      <h2>At a glance</h2>
+      <p class="lede">A wrestler-first concept for tracking pro wrestlers across promotions — and, more than that, a case study in making design decisions under evidence.</p>
+      <aside id="overview-box" class="callout">
+        <ul>
+          <li><strong>The core move:</strong> reframing the brief from "information is scattered" to "the data is organised on the wrong axis, and its changes aren't trusted."</li>
+          <li><strong>The spine of the work:</strong> design decisions held as <em>testable hypotheses</em>, not assertions.</li>
+          <li><strong>The headline result:</strong> testing refuted my central navigation hypothesis; I restructured and re-tested before high-fidelity.</li>
+          <li><strong>What it shows:</strong> judgment under evidence — including being wrong, noticing, and correcting course.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ============================== 1. REFRAME ============================== -->
+    <section id="reframe" class="reveal in">
+      <h2>1 · The reframe — finding the real problem</h2>
+      <p class="lede">The brief asked for an aggregator. I argued it wouldn't work — and found the problem worth solving underneath it.</p>
+      <p>The brief said what most briefs say: wrestling information is scattered across websites and social platforms, and fans struggle to keep up. The obvious response is an aggregator — collect everything in one place.</p>
+      <p>I pushed on that, because aggregation didn't survive contact with reality. Sites like Cagematch already aggregate cards, results and ratings for almost every promotion, including indies. The major promotions have their own apps. If "scattered information" were the whole problem, it would already be solved — and fans would have stopped complaining.</p>
+      <p>So I reframed it. What those tools share is that they're all organised <strong>by promotion and by event</strong>. But a dedicated fan's interest is organised <strong>by wrestler</strong> — they follow specific people across whatever shows those people turn up on. The information isn't missing; it's filed on the wrong axis. And a sharper problem sits underneath: cards change constantly, and fans get burned when they can't tell what changed or whether to believe it.</p>
+      <div class="statement" id="reframe-statement">
+        <p>Wrestling information is organised by promotion and event, but fans organise their interest by wrestler — so following the people they care about means stitching together scattered, siloed sources whose changes they can't easily trust. HeelFace inverts the axis: wrestler-first, and aims to make changes and spoiler-state trustworthy enough that a fan would rather check here first.</p>
+      </div>
+      <p>This reframe became the spine of every decision that followed — and it's the heart of this case study. The work isn't "I designed a wrestling app." It's "I questioned the obvious framing and found the one that was actually defensible."</p>
+    </section>
+
+    <!-- ============================== 2. PERSONA ============================== -->
+    <section id="persona" class="reveal in">
+      <h2>2 · Who it's for</h2>
+      <p class="lede">I designed for the hardest user on purpose: the fan whose trust is the whole game.</p>
+      <p><strong>Dan, 27 — "the multi-promotion follower."</strong> Watches WWE and AEW weekly, follows NJPW and a couple of UK indies, and keeps a mental list of around fifteen wrestlers across all of them. He juggles a stats site, a subreddit, and a handful of social accounts, and second-screens his phone during live shows.</p>
+      <p>His pain isn't <em>finding</em> information — it's that the information is fragmented by promotion while his interest is organised by wrestler, and that he gets burned when an announced match changes, or when he's spoiled on a taped show before he's watched it. He'd abandon a new product instantly if its coverage had gaps, because incompleteness destroys the one thing he needs: trust.</p>
+      <p>I deliberately did <em>not</em> design for the casual viewer. Casual and hardcore fans want opposite things, and serving both tends to produce something too shallow to retain the people who'd actually use it. Choosing the harder, narrower user was itself a strategic decision.</p>
+    </section>
+
+    <!-- ============================== 3. STRATEGY ============================== -->
+    <section id="strategy" class="reveal in">
+      <h2>3 · The wrestler-first strategy</h2>
+      <p class="lede">If the unit of the product is the wrestler, every screen needs a defined relationship to that spine.</p>
+      <p>I resolved the structure into four roles:</p>
+      <ul>
+        <li><strong>My Wrestlers</strong> — embodies the spine (data re-organised wrestler-first).</li>
+        <li><strong>Events</strong> — the authoritative source of truth; personalisation is a <em>lens</em> on top, never a replacement.</li>
+        <li><strong>Wrestlers (catalogue)</strong> — a discovery utility that feeds the spine; not a destination.</li>
+        <li><strong>Home</strong> — a blend of the above.</li>
+      </ul>
+      <p>One principle I held throughout: <strong>product honesty</strong>. With no backend, the prototype could not send real-time alerts — so it must never <em>imply</em> that it does. A permanent line on the feed reads, "HeelFace checks for changes when you open it — you won't be pinged the moment they happen." Designing the honest limitation in, rather than faking a capability, mattered more than a slicker demo.</p>
+    </section>
+
+    <!-- ============================== 4. IA ============================== -->
+    <section id="ia" class="reveal in">
+      <h2>4 · Information architecture — a decision, not a default</h2>
+      <p class="lede">I built two competing IAs and argued them against each other, rather than defaulting to one.</p>
+      <p>I designed a <strong>task-based</strong> IA (organised around what Dan is trying to do) and a <strong>data-type</strong> IA (organised by Wrestlers / Events / Changes / Saved).</p>
+      <p>The data-type version is cleaner and scales more easily — but it organises navigation by exactly the axis the product exists to escape, quietly rebuilding the incumbent's promotion-and-event structure with a "saved" folder bolted on. The task-based IA matches the user's mental model and makes the wrestler-first thesis structural rather than cosmetic.</p>
+      <p>The more useful move was to refuse the either/or: I kept the <strong>data-type structure as the underlying content model</strong> and the <strong>task-based structure as the navigation</strong> — they operate at different layers and aren't in competition. I also carried two ideas out of the data-type exploration: "Changes" as a first-class concept, and a "you might also follow" path as a counterweight to the filter-bubble risk.</p>
+      <p>The structure I committed to is below — and it was a hypothesis, not a conclusion. I'm placing both versions here so the evolution is visible at the point where the structure is introduced; section 7 tells the full testing story.</p>
+
+      <p class="fig-eyebrow"><b>Initial IA</b> — the hypothesis</p>
+      <figure id="fig-ia">
+        <a class="exhibit exhibit-diagram" href="images/heelface_ia_task_based.png" target="_blank" rel="noopener" aria-label="Open the full-size initial information architecture diagram">
+          <img src="images/heelface_ia_task_based.png" alt="Task-based information architecture for HeelFace: a top-level navigation that splits into four surfaces — Home (a personalised blend), My Wrestlers (the wrestler-first spine), Events (the authoritative source of truth, with the user's wrestlers shown as a lens over the full card), and Wrestlers (a discovery catalogue that feeds the spine). Colour encodes authority — personalised, authoritative, shared, and trust surfaces — and dashed links map the primary user journey onto the structure.">
+        </a>
+        <figcaption>Moving from event-first organisation to a wrestler-first structure allowed fans to track the people they care about while keeping Events as the authoritative source of truth. <em>Shown as first designed — usability testing suggested relocating the personalised hero experience to Home (see section 7). Tap to enlarge.</em></figcaption>
+      </figure>
+
+      <div class="evolution" id="ia-evolution">
+        <div class="evo-step"><span class="evo-label">Initial assumption</span><p>"My Wrestlers should be the primary personalised destination."</p></div>
+        <div class="evo-step"><span class="evo-label">Testing insight</span><p>Users needed a broader catch-up surface before entering a deeper tracking workspace.</p></div>
+        <div class="evo-step"><span class="evo-label">Final direction</span><p>Home became the personalised overview, while My Wrestlers became the dedicated monitoring space.</p></div>
+      </div>
+
+      <p class="fig-eyebrow"><b>Revised IA</b> — after testing</p>
+      <figure id="fig-ia-final">
+        <a class="exhibit exhibit-diagram" href="images/heelface_ia_post_test.png" target="_blank" rel="noopener" aria-label="Open the full-size revised information architecture diagram">
+          <img src="images/heelface_ia_post_test.png" alt="Revised task-based information architecture for HeelFace after usability testing: Home is now the personalised catch-up hero — holding the since-your-last-visit digest and the seen / seen-earlier recall — while My Wrestlers becomes a dedicated monitoring workspace for managing the people you follow. Events remains the authoritative source of truth with the personalised lens, and Wrestlers remains the discovery catalogue.">
+        </a>
+        <figcaption>The same wrestler-first thesis, re-balanced: Home carries the personalised catch-up (the digest and recall), and My Wrestlers becomes the place to manage and monitor your follows. The spine and Events-as-source-of-truth didn't change — what moved was where the personalised hero lives. Tap to enlarge.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================== 5. DYNAMIC UI ============================== -->
+    <section id="dynamic-ui" class="reveal in">
+      <h2>5 · Designing the dynamic behaviour</h2>
+      <p class="lede">I ranked dynamic UI moments by user value, and cut the ones that only looked clever.</p>
+      <p>The brief asked for dynamic UI, so I catalogued every moment where the interface should adapt to state — then cut what didn't earn its place. (A "Heel/Face" alignment filter, for instance: alignment is kayfabe, flips mid-storyline, and isn't how anyone searches. Cut.)</p>
+      <p>The moments that stayed all served the two real jobs — knowing what changed, and tracking wrestlers across silos:</p>
+      <ul>
+        <li><strong>Change detection</strong> — a "since your last visit" digest, scoped to the wrestlers you follow.</li>
+        <li><strong>Provenance</strong> — every change shows whether it's confirmed or rumoured, and how many sources back it. In wrestling, that distinction is the whole game.</li>
+        <li><strong>Lens, not filter</strong> — on an event card, your wrestlers are pinned and highlighted, but the full card stays visible. Dan needs the whole card for context.</li>
+        <li><strong>Spoiler control</strong> — for taped shows, results stay hidden behind a deliberate reveal.</li>
+        <li><strong>Optimistic follow</strong> — instant state change, with a real rollback path when a save fails.</li>
+      </ul>
+      <p>I prototyped these interaction-first and deliberately unstyled at the start, so the <em>behaviour</em> could be judged before the aesthetics.</p>
+    </section>
+
+    <!-- ============================== 6. PROTOTYPE ============================== -->
+    <section id="prototype" class="reveal in">
+      <h2>6 · The prototype</h2>
+      <p class="lede">A working React prototype became the project's source of truth — every decision was something you could click.</p>
+      <figure id="fig-prototype">
+        <div class="proto-frame">
+          <iframe src="asset/HeelFace_standalone.html" title="HeelFace interactive prototype" loading="lazy"></iframe>
+        </div>
+        <figcaption>The HeelFace prototype, running live. Follow a couple of wrestlers, then use the "Backstage" panel to simulate a card change and watch the feed update. <em>Backstage is test scaffolding, not product UI.</em></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================== 7. TESTING (CENTREPIECE) ============================== -->
+    <section id="testing" class="reveal">
+      <h2><span class="flag">The turning point</span>7 · Testing — where I was proven wrong</h2>
+      <p class="lede">The most valuable moment in the project was a refuted hypothesis — caught in a lo-fi prototype, where it was cheap to fix.</p>
+      <p>Rather than test generic "can you find X" tasks, I framed each contested decision as a <strong>hypothesis</strong> and ran moderated, think-aloud sessions against it — three participants in the first round. The point wasn't to confirm the design; it was to find where it broke, and to settle by evidence the questions I'd been holding open.</p>
+      <p>With three non-fan participants, I treated this as friction-finding — evidence about <em>usability</em>, not proof about wrestling-domain preferences. Even so, two of my hypotheses were refuted.</p>
+
+      <div id="testing-finding-nav">
+        <h3>My central navigation bet was wrong</h3>
+        <p>I had made "My Wrestlers" the hero — the place personalised updates lived. Every participant expected that content on <strong>Home</strong>, and read "My Wrestlers" as a settings or management area.</p>
+        <div class="qrow">
+          <blockquote class="q"><p>I assume Home is where my updates would be.</p></blockquote>
+          <blockquote class="q"><p>That sounds like where I manage favourites.</p></blockquote>
+        </div>
+        <p>This was the most valuable thing the test produced. The whole structure had rested on "My Wrestlers is the hero." Three people independently told me the hero was Home.</p>
+      </div>
+
+      <div id="testing-finding-comprehension">
+        <h3>Two comprehension failures</h3>
+        <p>On the event card, a participant read the highlighted wrestler as the card being <em>filtered</em> to their wrestler — the opposite of the "lens, not filter" intent. And the "seen" state for changes confused expectations: a seen item lingering in the list read as clutter.</p>
+        <div class="qrow">
+          <blockquote class="q"><p>I thought this was filtered.</p></blockquote>
+          <blockquote class="q"><p>If I already saw it, why is it still there?</p></blockquote>
+        </div>
+        <p>What worked was worth keeping, too: the provenance model landed — "two sources makes me trust it more" — which told me the trust <em>information</em> was right even where the trust <em>delivery</em> needed work.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table id="testing-hypotheses">
+          <caption>Round 1 — hypotheses vs. evidence (3 participants)</caption>
+          <thead><tr><th>Hypothesis</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Users go to "My Wrestlers" for personal updates</td><td><span class="tag no">Refuted</span> they went to Home</td></tr>
+            <tr><td>"My Wrestlers" reads as the hero</td><td><span class="tag no">Refuted</span> read as settings</td></tr>
+            <tr><td>Event card reads as full card, not filtered</td><td><span class="tag no">Failed</span> for a participant</td></tr>
+            <tr><td>Seen state reads as recall, not clutter</td><td><span class="tag no">Failed</span> expected it cleared</td></tr>
+            <tr><td>Provenance (confirmed/rumoured + sources) is understood</td><td><span class="tag yes">Supported</span></td></tr>
+            <tr><td>Pull-not-push model is understood</td><td><span class="tag mid">Partial</span> understood, but alerts still expected</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>Held honestly:</em> three participants surface major friction, not statistical behaviour — so I report these as "observed with three participants," not as proof about all users.</p>
+    </section>
+
+    <!-- ============================== 8. ITERATION ============================== -->
+    <section id="iteration" class="reveal">
+      <h2>8 · Iteration — fixing what the evidence exposed</h2>
+      <p class="lede">The evidence pointed deeper than a rename. I restructured to match the mental model the test revealed.</p>
+
+      <div id="before-after-nav">
+        <h3>Restructure: Home becomes the feed</h3>
+        <p>People wanted Home to do the job "My Wrestlers" was built for — so I moved the personalised change digest to <strong>Home</strong>, where people already looked, and recast <strong>My Wrestlers</strong> as the "manage who you follow" list, which is what participants had assumed it was. The design stopped fighting the mental model and started matching it.</p>
+      </div>
+
+      <div id="before-after-lens">
+        <h3>Micro-fix: lens, not filter</h3>
+        <p>This one shows how I reason about <em>why</em> a fix works, not just that it looks better. The misread happened because the highlighted match floated to the top and became the first thing seen — which pattern-matches to "filtered result" — while the reassurance sat at the bottom, where the misreader never reached it.</p>
+        <p>The fix front-loads proof: an explicit match count ("Full card · 3 matches") the user can verify with their own eyes, and a "Rest of the card" divider that reframes the reorder as structure rather than exclusion. No new colour, no toggle.</p>
+        <figure id="fig-lens-after">
+          <div class="exhibit"><img src="images/events_card_lens_fix_after.png" alt="Event card showing 'Full card, 2 matches', the user's wrestler pinned and highlighted at the top, and a 'Rest of the card, in card order' divider with the remaining match below."></div>
+          <figcaption>After the fix: the count and divider make it unmistakable that the full card is present and the user's wrestler is pinned, not isolated.</figcaption>
+        </figure>
+      </div>
+
+      <div id="before-after-seen">
+        <h3>Redesign: seen, with recall</h3>
+        <p>"Seen" was a genuine conflict between two needs — "seen = cleared" and "let me look that up again." The original served recall and broke the mental model. The fix separates them: marking a change seen clears it from the active digest, and seen items collect in a collapsed "Seen earlier" group with undo. It's the email-archive pattern, so users arrive already knowing how it works.</p>
+        <figure id="fig-seen-after">
+          <div class="exhibit"><img src="images/seen_earlier_recall_after.png" alt="Home feed with an empty active digest reading 'Nothing new', and a separate expanded 'Seen earlier' group containing a previously seen change with an undo control."></div>
+          <figcaption>After the fix: the active list clears when a change is seen, but the change stays recoverable from a separate, collapsed group.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== 9. RE-VALIDATION ============================== -->
+    <section id="revalidation" class="reveal">
+      <h2>9 · Re-validation — closing the loop</h2>
+      <p class="lede">A fix isn't validated until it's re-tested. I ran a second round with fresh participants and pre-written pass/fail criteria.</p>
+      <p>I ran a second moderated round with two <em>fresh</em> participants — so I was measuring first-run clarity, not what earlier participants had learned — reusing the exact tasks that had exposed the failures, with pass/fail criteria written <em>before</em> the session to guard against my own optimism.</p>
+      <p>The specific failures no longer appeared. Participants went to Home for updates, read the event card as a full card, and used the "Seen earlier" group to recover a dismissed change.</p>
+      <div class="qrow">
+        <blockquote class="q"><p>This is exactly where I expected changes.</p></blockquote>
+        <blockquote class="q"><p>Full card tells me everything is here.</p></blockquote>
+      </div>
+
+      <div class="table-wrap">
+        <table id="revalidation-comparison">
+          <caption>Before / after the iteration</caption>
+          <thead><tr><th>Issue</th><th>Round 1</th><th>Round 2 (2 participants)</th></tr></thead>
+          <tbody>
+            <tr><td>Where personal updates live</td><td>Expected Home, found nothing there</td><td>Home is the update destination</td></tr>
+            <tr><td>Event card (lens vs filter)</td><td>Read as filtered</td><td>Read as the full card</td></tr>
+            <tr><td>Seen / recall</td><td>Seen items caused confusion</td><td>Cleared, and recoverable</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>Held honestly:</em> a clean second round with two non-fans, in a confirmation-framed test, is directional — not proof the design works for everyone. The accurate claim is that the Round 1 failures were <strong>no longer observed</strong>, not that the design is "validated." Stating it that precisely is part of the rigour.</p>
+    </section>
+
+    <!-- ============================== 10. HI-FI & HANDOFF ============================== -->
+    <section id="hifi-handoff" class="reveal">
+      <h2>10 · High fidelity &amp; handoff</h2>
+      <p class="lede">With the structure holding up across both rounds, I took the prototype toward production rather than re-describing it in a new tool.</p>
+      <p>I extracted reusable components, added the states a real product needs, made it responsive, and ran an accessibility pass:</p>
+      <ul>
+        <li><strong>Design system:</strong> a dark broadcast aesthetic — condensed display type, a "title-belt gold" accent reserved for "your wrestlers", red reserved for changes and alerts, and colour never the sole signal.</li>
+        <li><strong>States:</strong> loading skeletons and a load-error / retry state, alongside the empty and edge states.</li>
+        <li><strong>Responsive:</strong> a bottom tab bar and 44px touch targets on mobile — the real usage context, since fans second-screen on a phone.</li>
+        <li><strong>Accessibility:</strong> all text/UI contrast checked to WCAG AA; semantic headings; focus moved to the screen on navigation; reduced-motion honoured.</li>
+      </ul>
+      <figure id="fig-states">
+        <div class="exhibit row">
+          <img src="images/routeB_mobile_bottomnav.png" alt="HeelFace on a narrow mobile viewport with a fixed bottom tab bar and single-column content.">
+          <img src="images/routeB_loading_state.png" alt="HeelFace loading state showing shimmer skeleton placeholders.">
+          <img src="images/routeB_error_state.png" alt="HeelFace load-error state: a bordered alert reading 'Couldn't load the latest' with a Retry button.">
+        </div>
+        <figcaption>Production-leaning states: mobile bottom-nav, loading skeletons, and a load-error with retry.</figcaption>
+      </figure>
+      <p>I wrote a short handoff note to carry intent across the boundary — separating what's <strong>well-supported by testing</strong> (with the reasoning), what's <strong>deliberately simplified</strong> (mock data, demo scaffolding), and what's <strong>still open</strong> — so the reasoning travels with the files instead of getting lost.</p>
+    </section>
+
+    <!-- ============================== 11. LIMITATIONS ============================== -->
+    <section id="limitations" class="reveal">
+      <h2>11 · What I didn't prove</h2>
+      <p class="lede">Naming the edges of the evidence is part of the work, not an apology for it.</p>
+      <ul>
+        <li><strong>Fan-domain questions are unproven.</strong> Spoiler-culture fit, how fans weigh "rumoured vs confirmed", and full-card vs wrestler-only preference were tested only with non-fans. These need recruited wrestling fans.</li>
+        <li><strong>The notification expectation is unresolved.</strong> Users understood the pull model but still expected alerts. The honest caption mitigates it; only a real backend resolves it.</li>
+        <li><strong>Sample size is small.</strong> Five participants across two rounds surface major friction, not statistical behaviour — and I've framed every finding accordingly.</li>
+        <li><strong>It's a concept.</strong> No shipped product, no real data, no live users. The work is the thinking and the evidence, not a launch.</li>
+      </ul>
+    </section>
+
+    <!-- ============================== 12. REFLECTION & PROCESS ============================== -->
+    <section id="reflection" class="reveal">
+      <h2>12 · Reflection &amp; process</h2>
+      <p class="lede">The thread I'd want remembered: <strong>decision → hypothesis → test → evidence → iteration.</strong></p>
+      <p>The most useful moment in the whole project was a refuted hypothesis, because catching it in a lo-fi prototype cost a restructure — catching it after high-fidelity would have cost far more.</p>
+
+      <div id="process-note">
+        <h3>How this was made</h3>
+        <!-- Calibrate this to exactly what you did. It is the one place a hiring manager can be won or lost. -->
+        <p>This is a self-directed concept project, and I want to be transparent about how it was made. I worked with AI tooling throughout the process — to pressure-test my framing, generate the diagrams and prototype code, draft the test plans, and render screens. The problem definition, the strategic and IA decisions, the choice of what to test, the running of the usability sessions, and the interpretation of what the findings meant were mine. In short: the production was AI-assisted; the design judgment and the decisions are what I'm presenting here.</p>
+      </div>
+
+      <p>If I took this further, the next step is a study with recruited wrestling fans to settle the domain questions the non-fan rounds couldn't — followed by production build-out with real data.</p>
+    </section>
+
+    <!-- ============================== ARTIFACTS ============================== -->
+    <section id="artifacts" class="reveal">
+      <h2>Artifacts</h2>
+      <ul id="artifacts-list">
+        <li>Problem framing &amp; persona</li>
+        <li>Two information-architecture diagrams (task-based and data-type) with tradeoff analysis</li>
+        <li>User-journey flow with decision branches, edge/error states, and trust/spoiler handling</li>
+        <li>Low-fidelity wireframes for the hero and authoritative-card screens</li>
+        <li>Interactive React prototype (unstyled → designed → post-test → handoff-ready)</li>
+        <li>Two usability test plans and their analyses (round 1 and re-validation)</li>
+        <li>Before/after assets for each evidence-driven change</li>
+        <li>High-fidelity brief, accessibility review, and handoff note</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer id="page-footer">
+  <div class="foot-wrap">
+    <span class="name">HeelFace — UX/UI Concept Case Study</span>
+    <span>By Clive M · 2026 · <a href="mailto:moyo.clive22@gmail.com">moyo.clive22@gmail.com</a></span>
+  </div>
+</footer>
+</body>

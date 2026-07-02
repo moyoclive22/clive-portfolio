@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orientation view — S2 long but normal</title>
+<style>body{margin:0;background:#EEF1F0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;justify-content:center;padding:24px}</style>
+</head>
+<body>
+<div role="img" aria-label="Concept referral status screen, state S2: a long but normal wait. Reassurance first, position shown as pathway stage, timeframe and contact threshold demoted to expandable layers." style="width:360px;background:#E7EBEA;border-radius:22px;padding:12px">
+<div style="background:#fff;border-radius:14px;border:0.5px solid #DCE2E0;overflow:hidden">
+
+<div style="display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:0.5px solid #E9EDEB">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B777B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+<span style="font-size:14px;color:#46555A">Referral status</span>
+</div>
+
+<div style="padding:14px 14px 0">
+<div style="font-size:18px;font-weight:600;color:#1C2A2E">Haematology referral</div>
+<div style="font-size:13px;color:#6B777B;margin-top:2px">Routine · referred by your GP</div>
+</div>
+
+<div style="margin:14px;padding:14px;background:#F1F4F3;border-radius:14px">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+<span style="width:9px;height:9px;border-radius:50%;background:#0F6E56;display:inline-block"></span>
+<span style="font-size:15px;font-weight:600;color:#1C2A2E">In progress</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#1C2A2E">Your referral is in the queue, waiting to be reviewed. Waits of around 12 weeks are normal for routine referrals like this — a longer wait doesn't mean you've been missed.</p>
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:8px;margin:0 14px 14px;padding:12px 14px;border:0.5px solid #E9EDEB;border-radius:10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B777B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;flex:none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+<span style="font-size:14px;line-height:1.5;color:#46555A">We'll let you know here when this moves to the next stage. You don't need to keep checking.</span>
+</div>
+
+<div style="margin:0 14px 12px;padding:14px;border:0.5px solid #E9EDEB;border-radius:14px">
+<div style="font-size:13px;color:#6B777B;margin-bottom:12px">Where your referral is</div>
+<div style="display:flex;align-items:flex-start;gap:11px;padding:5px 0"><span style="width:13px;height:13px;border-radius:50%;flex:none;margin-top:3px;background:#0F6E56"></span><div style="font-size:14px;color:#46555A">Received</div></div>
+<div style="display:flex;align-items:flex-start;gap:11px;padding:5px 0"><span style="width:13px;height:13px;border-radius:50%;flex:none;margin-top:3px;background:#0F6E56;box-shadow:0 0 0 4px #E4F2EC"></span><div><div style="font-size:15px;font-weight:600;color:#1C2A2E">Under review</div><div style="font-size:13px;color:#0F6E56">you are here</div></div></div>
+<div style="display:flex;align-items:flex-start;gap:11px;padding:5px 0"><span style="width:13px;height:13px;border-radius:50%;flex:none;margin-top:3px;border:1.5px solid #C4CCC9;box-sizing:border-box"></span><div style="font-size:14px;color:#6B777B">Awaiting booking</div></div>
+<div style="display:flex;align-items:flex-start;gap:11px;padding:5px 0"><span style="width:13px;height:13px;border-radius:50%;flex:none;margin-top:3px;border:1.5px solid #C4CCC9;box-sizing:border-box"></span><div style="font-size:14px;color:#6B777B">Appointment booked</div></div>
+<div style="display:flex;align-items:flex-start;gap:11px;padding:5px 0"><span style="width:13px;height:13px;border-radius:50%;flex:none;margin-top:3px;border:1.5px solid #C4CCC9;box-sizing:border-box"></span><div style="font-size:14px;color:#6B777B">Seen</div></div>
+</div>
+
+<div style="margin:0 14px 14px;border:0.5px solid #E9EDEB;border-radius:14px;overflow:hidden">
+<button onclick="nhsTog(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px;background:none;border:none;font-size:14px;color:#1C2A2E;cursor:pointer;text-align:left;font-family:inherit">Why is this taking this long?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B777B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transition:transform .2s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div style="display:none;padding:0 14px 14px;font-size:14px;line-height:1.6;color:#46555A">This service has a long queue, and referrals are seen in turn, so a wait of around 12 weeks is normal. You're currently at about week 6 — roughly where we'd expect a referral like yours to be. Being at this point is a sign things are working normally, not a sign of delay.</div>
+<button onclick="nhsTog(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px;background:none;border:none;border-top:0.5px solid #E9EDEB;font-size:14px;color:#1C2A2E;cursor:pointer;text-align:left;font-family:inherit">When should I get in touch?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B777B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transition:transform .2s" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div style="display:none;padding:0 14px 14px;font-size:14px;line-height:1.6;color:#46555A">There's still nothing you need to do. Getting in touch is only worth it if you've had no update by around week 16. Until then, no news here genuinely means it's progressing normally — and if you reach that point, this screen will tell you.</div>
+</div>
+
+</div>
+</div>
+<script>function nhsTog(b){var p=b.nextElementSibling;var o=p.style.display==="block";p.style.display=o?"none":"block";var s=b.querySelector("svg");s.style.transform=o?"rotate(0deg)":"rotate(180deg)";}</script>
+</body>
+</html>
